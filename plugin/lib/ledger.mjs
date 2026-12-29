@@ -100,5 +100,5 @@ export function buildLedger(events, { seen = new Set(), ratio } = {}) {
     reqs.push(req);
     prev = { P, out: c.tokens.output, t: e.t, model: e.model, epoch, w1h: c.w1h, effort: e.effort, version: e.version, W, R };
   }
-  return { reqs, segs: all, totals, ratio };
+  return { reqs, segs: all, totals, ratio, base, hintAt };
 }

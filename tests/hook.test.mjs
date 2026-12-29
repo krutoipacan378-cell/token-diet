@@ -20,7 +20,7 @@ function setup(mode) {
   const h = hooks.UserPromptSubmit[0].hooks[0];
   const fire = (input, env = {}) => {
     const r = spawnSync(h.command, h.args.map((a) => a.replaceAll('${CLAUDE_PLUGIN_ROOT}', root)), {
-      input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PLUGIN_DATA: data, ...env },
+      input: typeof input === 'string' ? input : JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PLUGIN_DATA: data, CLAUDE_CONFIG_DIR: path.join(home, 'профиль'), ...env },
     });
     assert.equal(r.status, 0);
     assert.equal(r.stderr, '');

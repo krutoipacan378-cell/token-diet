@@ -1,0 +1,12 @@
+{
+  "name": "token-diet",
+  "description": "Аудит расхода токенов Claude Code и только доказанные защиты",
+  "owner": { "name": "krutoipacan378-cell" },
+  "plugins": [
+    {
+      "name": "token-diet",
+      "source": "./plugin",
+      "description": "Finds where Claude Code tokens leak and fixes only proven leaks. Local, no dependencies."
+    }
+  ]
+}

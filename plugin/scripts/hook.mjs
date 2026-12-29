@@ -13,9 +13,14 @@ try {
       const { clearHint } = await import('../lib/guards.mjs');
       const hint = clearHint({ prompt: input.prompt, now: Date.now(), ...contextBounds(input.transcript_path) });
       if (hint && firstTime(dir, input.session_id, 'clearHint')) {
-        record(dir, { t: new Date().toISOString(), guard: 'clearHint', mode: cfg.mode, ...hint.event });
+        // Проверяем соседей только здесь: это раз за чат, а не на каждое сообщение.
+        const { findNeighbours, sameAsClearHint } = await import('../lib/compat.mjs');
+        let busy = false;
+        try { busy = sameAsClearHint(findNeighbours({ project: input.cwd })).length > 0; } catch { /* считаем, что соседей нет */ }
+        const mode = busy ? 'yield' : cfg.mode;
+        record(dir, { t: new Date().toISOString(), guard: 'clearHint', mode, ...hint.event });
         // systemMessage видит только человек: в контекст модели не попадает ни токена.
-        if (cfg.mode === 'on') process.stdout.write(JSON.stringify({ systemMessage: hint.message }));
+        if (mode === 'on') process.stdout.write(JSON.stringify({ systemMessage: hint.message }));
       }
     }
   }

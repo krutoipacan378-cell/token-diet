@@ -2,19 +2,24 @@
 name: audit
 description: Показывает простым языком, куда ушли токены, и три главных действия
 disable-model-invocation: true
-allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/audit.mjs" *) PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/audit.mjs" *)
+allowed-tools: Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/audit.mjs" *) Bash(node "${CLAUDE_PLUGIN_ROOT}/scripts/compat.mjs") PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/audit.mjs" *) PowerShell(node "${CLAUDE_PLUGIN_ROOT}/scripts/compat.mjs")
 ---
 
 Итоги локального аудита (сами логи сюда не попадают):
 
 !`node "${CLAUDE_PLUGIN_ROOT}/scripts/audit.mjs" --out "${CLAUDE_PLUGIN_DATA}/audit.md" --exclude "${CLAUDE_SESSION_ID}"`
 
-Перескажи это человеку, который не программист. По-русски, до 15 строк:
+Соседние плагины:
+
+!`node "${CLAUDE_PLUGIN_ROOT}/scripts/compat.mjs"`
+
+Перескажи это человеку, который не программист. По-русски, до 18 строк:
 
 1. Одна фраза: главный вывод.
 2. Утечки от 5% расхода: что это значит на деле и сколько стоит. Остальные назови одной строкой как мелкие.
 3. Три действия из списка, по порядку. Для каждого: что именно нажать или написать.
 4. Строка: доли пересекаются, складывать их нельзя; доллары даны по прайсу API, на подписке это не счёт.
-5. Путь к полному отчёту.
+5. Соседние плагины: одна-две строки, самый тяжёлый и мешает ли кто-то. Удалять ничего не предлагай, только отключить там, где не нужно.
+6. Путь к полному отчёту.
 
 Не добавляй цифр, которых нет выше. Где уверенность низкая или средняя, скажи об этом. Логи не открывай, полный отчёт не читай, настройки и плагины не меняй: только советуй. Если крупных сессий не нашлось, так и скажи.

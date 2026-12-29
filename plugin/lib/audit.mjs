@@ -1,5 +1,6 @@
 import { listSessions, requestIds, parseThread } from './transcript.mjs';
 import { buildLedger, measureRatio } from './ledger.mjs';
+import { replayHint } from './replay.mjs';
 import { analyzeThread, mergeLeaks, startParts } from './leaks.mjs';
 
 /** Крупная сессия: от minRequests уникальных ответов модели вместе с сабагентами. */
@@ -23,7 +24,7 @@ export async function runAudit({ root, count = 10, minRequests = 100, exclude = 
       const led = buildLedger(ev, { seen, ratio: m.ratio });
       const usd = Object.values(led.totals.usd).reduce((a, b) => a + b, 0);
       return {
-        isSub, totals: led.totals, usd, leaks: analyzeThread(led, isSub), start0: startParts(led), samples: m.samples, ratio: m.ratio,
+        isSub, totals: led.totals, usd, leaks: analyzeThread(led, isSub), start0: startParts(led), replay: isSub ? null : replayHint(led), samples: m.samples, ratio: m.ratio,
         maxContext: Math.max(0, ...led.reqs.map((r) => r.P)), startContext: led.reqs[0]?.P || 0,
         humans: ev.filter((e) => e.k === 'human').length, resets: ev.filter((e) => e.k === 'reset').length,
         // Что сабагент вернул наверх, видно только как его последний ответ.

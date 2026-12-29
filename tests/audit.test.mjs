@@ -9,6 +9,7 @@ import { dataKind, isProjectDoc, commandKind, shellFamily } from '../plugin/lib/
 import { parseThread } from '../plugin/lib/transcript.mjs';
 import { buildLedger } from '../plugin/lib/ledger.mjs';
 import { analyzeThread } from '../plugin/lib/leaks.mjs';
+import { replayHint } from '../plugin/lib/replay.mjs';
 import { runAudit } from '../plugin/lib/audit.mjs';
 import { renderReport } from '../plugin/lib/report.mjs';
 import { tmp, usage, human, reply, call, result, compact, writeLog, uuid } from './helpers.mjs';
@@ -122,4 +123,16 @@ test('скрипт аудита: пустая папка и битый журн�
   fs.mkdirSync(path.join(root, 'p'));
   fs.writeFileSync(path.join(root, 'p', uuid(3) + '.jsonl'), '{"type":"assistant"}\n{битая строка');
   assert.match(execFileSync('node', [script, '--root', root], { encoding: 'utf8' }), /не нашлось/);
+});
+
+test('прогон подсказки: выгода при большом старом контексте, убыток виден', async () => {
+  const rows = (extra) => [
+    human(0, 'раз'), reply(0, 'a', usage(0, 20000, 10), [call('t', 'Bash', { command: 'ls' })]), result(0, 't', 'имя файла\n'.repeat(9000)),
+    reply(1, 'b', usage(20000, 90000, 10)), human(2, 'Новая задача'),
+    ...Array.from({ length: extra }, (_, i) => reply(3 + i, 'r' + i, usage(110000 + i * 20, 20, 10))),
+  ];
+  const long = replayHint((await run(rows(200))).led), short = replayHint((await run(rows(2))).led);
+  assert.ok(long.net[0] > 0 && long.net[1] > long.net[0]);
+  assert.ok(short.net[0] < 0);
+  assert.equal(replayHint((await run([human(0, 'раз'), reply(0, 'a', usage(0, 20000, 10))])).led), null);
 });
