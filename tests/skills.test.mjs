@@ -9,9 +9,9 @@ import { tmp } from './helpers.mjs';
 const root = fileURLToPath(new URL('../plugin', import.meta.url));
 const skill = (n) => fs.readFileSync(path.join(root, 'skills', n, 'SKILL.md'), 'utf8');
 
-test('скиллы: четыре, только вручную, скрипты на месте', () => {
-  assert.deepEqual(fs.readdirSync(path.join(root, 'skills')).sort(), ['audit', 'docs', 'off', 'split']);
-  for (const n of ['audit', 'docs', 'off', 'split']) {
+test('скиллы: пять, только вручную, скрипты на месте', () => {
+  assert.deepEqual(fs.readdirSync(path.join(root, 'skills')).sort(), ['audit', 'bench', 'docs', 'off', 'split']);
+  for (const n of ['audit', 'bench', 'docs', 'off', 'split']) {
     const s = skill(n);
     assert.match(s, /^---\r?\n[\s\S]*?disable-model-invocation: true[\s\S]*?\r?\n---/, n);
     for (const m of s.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./]+)/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
