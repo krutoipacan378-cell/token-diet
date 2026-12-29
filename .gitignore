@@ -1,0 +1,8 @@
+# Личные данные: логи, отчёты и состояние никогда не попадают в git
+*.local.md
+*.local.json
+*.jsonl
+.token-diet/
+.claude/
+node_modules/
+*.log
