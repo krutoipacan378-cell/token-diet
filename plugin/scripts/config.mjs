@@ -16,7 +16,7 @@ try {
     writeConfig(dir, cfg);
   }
   console.log(`Режим: ${MODES[cfg.mode]}`);
-  for (const g in GUARDS) console.log(`- ${g} (${GUARDS[g]}): ${cfg.guards[g] ? 'включена' : 'выключена'}`);
+  for (const g in GUARDS) console.log(`- ${g} (${GUARDS[g]}): ${cfg.mode !== 'off' && cfg.guards[g] ? 'включена' : 'выключена'}${cfg.mode === 'observe' && cfg.guards[g] ? ', но молчит: идёт наблюдение' : ''}`);
   const ev = readEvents(dir);
   console.log(`Срабатываний записано: ${ev.length}, из них показано вам: ${ev.filter((e) => e.mode === 'on').length}`);
 } catch (e) {

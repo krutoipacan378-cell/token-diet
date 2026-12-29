@@ -92,7 +92,7 @@ test('переключатель режимов', () => {
   const x = setup();
   const cfg = (...a) => spawnSync('node', [path.join(x.root, 'scripts/config.mjs'), x.data, ...a], { encoding: 'utf8' });
   assert.match(cfg('status').stdout, /только наблюдать/);
-  assert.match(cfg('').stdout, /всё выключено/);
+  assert.match(cfg('').stdout, /всё выключено[\s\S]*clearHint.*: выключена/);
   assert.match(cfg('включить').stdout, /защиты включены/);
   assert.match(cfg('off clearHint').stdout, /clearHint.*выключена/);
   assert.equal(cfg('удалить всё').status, 1);
