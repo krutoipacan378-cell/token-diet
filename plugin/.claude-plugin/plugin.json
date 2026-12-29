@@ -1,0 +1,9 @@
+{
+  "name": "token-diet",
+  "displayName": "Token Diet",
+  "version": "0.3.0",
+  "description": "Находит, куда утекают токены Claude Code, и закрывает только доказанные утечки. Всё локально.",
+  "author": { "name": "krutoipacan378-cell" },
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "audit", "context"]
+}

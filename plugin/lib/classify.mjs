@@ -65,3 +65,7 @@ export function filesInCommand(command) {
   for (const m of c.matchAll(/(?:^|[\s"'=(])((?:[A-Za-z]:)?[\w@~.\/\\\-\u0400-\u04ff\[\]]*\.[A-Za-z][\w]{0,9})(?=$|[\s"';|)&])/g)) out.add(m[1]);
   return [...out].slice(0, 20);
 }
+
+const NEW_TASK = /следующ\S*\s+(этап|стади|шаг|часть|задач)|нов(ая|ую)\s+(задач|тем)|друг(ая|ую)\s+задач|next\s+(stage|phase|step|task)|new\s+(task|topic)/i;
+/** Пользователь сам сказал, что начинает новое. Угадывать по смыслу не пытаемся. */
+export const saysNewTask = (prompt) => NEW_TASK.test(String(prompt || '').slice(0, 300));

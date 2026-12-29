@@ -1,0 +1,17 @@
+{
+  "description": "Token Diet: подсказка про /clear, когда в большом чате начинается новая задача",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/hook.mjs"],
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

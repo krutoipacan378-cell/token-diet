@@ -3,8 +3,7 @@
 // а длина текста нужна только чтобы поделить прирост между кусками одного шага.
 import { costOf } from './prices.mjs';
 
-/** Насколько чат должен вырасти сверх стартового веса, чтобы /clear окупился. */
-export const HINT_GROWTH = 60000;
+import { HINT_GROWTH, HINT_IDLE } from './guards.mjs';
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[s.length >> 1] : 0; };
 
@@ -43,11 +42,11 @@ export function buildLedger(events, { seen = new Set(), ratio } = {}) {
   for (const e of events) {
     if (e.k === 'reset') { reset = true; pending = []; continue; } // непосланное ушло в пересказ
     if (e.k === 'human') { turn++; if (turn > 1) { e.idle = prev ? e.t - prev.t : 0; 
-      if (e.next || e.idle > 36e5) sure = turn;
-      if (sure === turn || e.chars >= 300) {
-        task = turn;
+      if (e.next || e.idle > HINT_IDLE) {
+        sure = turn;
         if (hintAt < 0 && prev && prev.P - base >= HINT_GROWTH) hintAt = reqs.length;
       }
+      if (sure === turn || e.chars >= 300) task = turn;
     } continue; }
     if (e.k === 'add') { pending.push(e); continue; }
     if (e.k !== 'req') continue;

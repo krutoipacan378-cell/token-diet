@@ -5,7 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import readline from 'node:readline';
 import { createHash } from 'node:crypto';
-import { commandKind, shellReadsFile, shellFamily, filesInCommand, dataKind, isProjectDoc } from './classify.mjs';
+import { commandKind, shellReadsFile, shellFamily, filesInCommand, dataKind, isProjectDoc, saysNewTask } from './classify.mjs';
 
 export const claudeDir = () => process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 const hash = (s) => createHash('sha1').update(s).digest('base64').slice(0, 16);
@@ -155,7 +155,7 @@ export async function parseThread(file) {
         } else if (b.type === 'image') ev.push({ k: 'add', kind: 'image', t, img: 1500, tool: 'от человека' });
         else if (b.type === 'text') {
           const human = !o.isMeta && !o.isCompactSummary && (o.origin ? o.origin.kind === 'human' : !/^\s*</.test(b.text) && !o.isSidechain);
-          if (human) ev.push({ k: 'human', t, chars: b.text.length, next: /следующ\S*\s+(этап|стади|шаг|часть)|next\s+(stage|phase|step)|новая задача|new task/i.test(b.text.slice(0, 300)) });
+          if (human) ev.push({ k: 'human', t, chars: b.text.length, next: saysNewTask(b.text) });
           ev.push({ k: 'add', kind: o.isCompactSummary ? 'summary' : human ? 'human' : 'meta', t, chars: b.text.length });
         }
       }
