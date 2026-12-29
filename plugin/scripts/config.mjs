@@ -12,11 +12,11 @@ try {
   if (guard && !GUARDS[guard]) throw new Error(`нет защиты «${guard}». Есть: ${Object.keys(GUARDS).join(', ')}`);
   if (guard && cmd === 'observe') throw new Error('режим наблюдения общий, без имени защиты');
   if (cmd !== 'status') {
-    if (guard) cfg.guards[guard] = cmd === 'on'; else cfg.mode = cmd;
+    if (guard) { cfg.guards[guard] = cmd === 'on'; if (cmd === 'on' && cfg.mode === 'off') cfg.mode = 'observe'; } else cfg.mode = cmd;
     writeConfig(dir, cfg);
   }
   console.log(`Режим: ${MODES[cfg.mode]}`);
-  for (const g in GUARDS) console.log(`- ${g} (${GUARDS[g]}): ${cfg.mode !== 'off' && cfg.guards[g] ? 'включена' : 'выключена'}${cfg.mode === 'observe' && cfg.guards[g] ? ', но молчит: идёт наблюдение' : ''}`);
+  for (const g in GUARDS) console.log(`- ${g} (${GUARDS[g]}): ${cfg.mode !== 'off' && cfg.guards[g] ? 'включена' : 'выключена'}${cfg.mode === 'observe' && cfg.guards[g] && g === 'clearHint' ? ', но молчит: идёт наблюдение' : ''}`);
   const ev = readEvents(dir);
   console.log(`Срабатываний записано: ${ev.length}, из них показано вам: ${ev.filter((e) => e.mode === 'on').length}`);
 } catch (e) {

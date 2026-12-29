@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const GUARDS = { clearHint: 'подсказка про /clear' };
+export const GUARDS = { clearHint: 'подсказка про /clear', promptHint: 'короткий вариант сообщения над строкой ввода' };
 export const MODES = { observe: 'только наблюдать', on: 'защиты включены', off: 'всё выключено' };
-const DEFAULTS = { mode: 'observe', guards: { clearHint: true } };
+const DEFAULTS = { mode: 'observe', guards: { clearHint: true, promptHint: false } };
 
 export function readConfig(dir) {
   try {

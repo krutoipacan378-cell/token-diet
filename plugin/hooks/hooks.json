@@ -1,5 +1,6 @@
 {
-  "description": "Token Diet: подсказка про /clear, когда в большом чате начинается новая задача",
+  "description": "Token Diet: подсказка про /clear и короткий вариант сообщения над строкой ввода",
+  "modules": ["./register.tsx"],
   "hooks": {
     "UserPromptSubmit": [
       {

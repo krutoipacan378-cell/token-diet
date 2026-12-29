@@ -27,9 +27,20 @@ They only run when you type them.
 
 ## The guard
 
-There is one: a hint to run `/clear` when the chat has grown by 60 thousand tokens and you write "new task" or "next stage", or come back after more than an hour. At most once per chat. Only you see the hint; it never enters the model's context.
+A hint to run `/clear` when the chat has grown by 60 thousand tokens and you write "new task" or "next stage", or come back after more than an hour. At most once per chat. Only you see the hint; it never enters the model's context.
 
 **By default the plugin only observes** and shows nothing. Turn the hint on with `/token-diet:off on`. If another plugin already gives the same hint, this one stays silent.
+
+## Shorter version of your message
+
+While you type, a shortened version appears above the prompt box with a "Replace" button, and you can undo it afterwards. The buttons are in Russian.
+
+- Rules remove politeness, wordy phrases and repeated lines. This is free and calls no model. Code, paths, links and quotes stay as they are.
+- Messages of 400 characters or more also get a "Shorten with Haiku" button. It uses a little of your limit and only runs when you press it. A version that lost a path, number, code or quote is rejected.
+
+Off by default. Turn it on with `/token-diet:off on promptHint`. Needs Claude Code 2.1.287 or newer.
+
+**It won't save much:** in the same person's logs, everything they typed adds up to 0.18% of spend.
 
 ## Real numbers
 
